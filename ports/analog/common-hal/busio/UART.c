@@ -301,7 +301,7 @@ bool common_hal_busio_uart_deinited(busio_uart_obj_t *self) {
 size_t common_hal_busio_uart_read(busio_uart_obj_t *self,
     uint8_t *data, size_t len, int *errcode) {
     int err;
-    uint32_t start_time = 0;
+    uint64_t start_time = 0;
     static size_t bytes_remaining;
 
     // Setup globals & status tracking
