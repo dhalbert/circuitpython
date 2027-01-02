@@ -407,8 +407,8 @@ wifi_radio_error_t common_hal_wifi_radio_connect(wifi_radio_obj_t *self, uint8_t
     wifi_config_t *config = &self->sta_config;
 
     size_t timeout_ms = timeout * 1000;
-    uint32_t start_time = common_hal_time_monotonic_ms();
-    uint32_t end_time = start_time + timeout_ms;
+    uint64_t start_time = common_hal_time_monotonic_ms();
+    uint64_t end_time = start_time + timeout_ms;
 
     EventBits_t bits;
     // can't block since both bits are false after wifi_init
@@ -445,7 +445,7 @@ wifi_radio_error_t common_hal_wifi_radio_connect(wifi_radio_obj_t *self, uint8_t
         self->retries_left = 0;
         esp_wifi_disconnect();
         // Limit the wait: no event comes if the radio was turned off and on since.
-        uint32_t disconnect_time = common_hal_time_monotonic_ms();
+        uint64_t disconnect_time = common_hal_time_monotonic_ms();
         do {
             RUN_BACKGROUND_TASKS;
             bits = xEventGroupGetBits(self->event_group_handle);
